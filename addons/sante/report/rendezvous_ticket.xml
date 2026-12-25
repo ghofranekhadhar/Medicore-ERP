@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_ticket_rdv" model="report.paperformat">
+        <field name="name">Ticket rendez-vous (A6)</field>
+        <field name="format">A6</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <template id="report_ticket_rdv">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="text-center">
+                            <h3 t-out="o.centre_id.nom_affiche or o.centre_id.nom"/>
+                            <div t-if="o.centre_id.adresse" t-field="o.centre_id.adresse"/>
+                            <div t-if="o.centre_id.telephone">Tél. : <span t-field="o.centre_id.telephone"/></div>
+                        </div>
+                        <hr/>
+                        <h4 class="text-center">Ticket de rendez-vous n° <span t-out="o.id"/></h4>
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Patient</th>
+                                <td><span t-field="o.nom_patient"/></td>
+                            </tr>
+                            <tr>
+                                <th>Date et heure</th>
+                                <td><strong t-out="o.heure_locale_rdv()"/></td>
+                            </tr>
+                            <tr t-if="o.service_id">
+                                <th>Service</th>
+                                <td><span t-field="o.service_id.display_name"/></td>
+                            </tr>
+                            <tr t-if="o.personnel_id">
+                                <th>Personnel</th>
+                                <td><span t-out="'%s %s' % (o.personnel_id.nom, o.personnel_id.prenom)"/></td>
+                            </tr>
+                            <tr>
+                                <th>Statut</th>
+                                <td><span t-field="o.statut"/></td>
+                            </tr>
+                        </table>
+                        <p class="text-center">Merci de présenter ce ticket à l'accueil.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ticket_rdv" model="ir.actions.report">
+        <field name="name">Ticket de rendez-vous</field>
+        <field name="model">sante.rendezvous</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sante.report_ticket_rdv</field>
+        <field name="report_file">sante.report_ticket_rdv</field>
+        <field name="print_report_name">'Ticket RDV %s' % object.id</field>
+        <field name="paperformat_id" ref="paperformat_ticket_rdv"/>
+        <field name="binding_model_id" ref="model_sante_rendezvous"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

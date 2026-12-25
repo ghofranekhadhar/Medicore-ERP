@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ajouter le champ centre sur la fiche utilisateur -->
+    
+    <record id="view_users_form_sante" model="ir.ui.view">
+        <field name="name">res.users.form.sante</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Santé">
+                    <group>
+                        <field name="sante_centre_id" string="Centre de santé assigné"
+                               help="Pour les rôles Responsable et Agent d'accueil"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

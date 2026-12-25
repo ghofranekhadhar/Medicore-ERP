@@ -1,0 +1,82 @@
+# Configuration
+*.conf
+odoo.conf
+server.conf
+
+# Credentials & Secrets (JAMAIS pusher)
+*.password
+*.secret
+.env
+.env.local
+*.key
+*.pem
+
+# Logs
+*.log
+logs/
+test_logs/
+
+# Database dumps (très volumineux)
+*.dump
+*.sql
+*.backup
+backups/
+
+# Cache & Temp
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+*.egg
+*.whl
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Test artifacts
+.coverage
+htmlcov/
+test_results/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Node / Frontend (si applicable)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python venv
+venv/
+env/
+ENV/
+
+# Fichiers de données sensibles (simulations)
+demo_data_production.csv
+
+# PostgreSQL
+*.sql~
+
+# Media / Uploads (si applicable)
+media/
+uploads/
+
+# Oubliés courants dans Odoo
+ir_ui_view_*.xml
+ir_model_*.xml
+

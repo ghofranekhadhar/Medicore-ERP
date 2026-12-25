@@ -1,0 +1,123 @@
+<odoo>
+    <!-- Liste des rendez-vous -->
+    <record id="view_rendezvous_list" model="ir.ui.view">
+        <field name="name">sante.rendezvous.list</field>
+        <field name="model">sante.rendezvous</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nom_patient"/>
+                <field name="centre_id"/>
+                <field name="service_id"/>
+                <field name="personnel_id"/>
+                <field name="date_rdv"/>
+                <field name="statut"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Formulaire d'un rendez-vous -->
+    <record id="view_rendezvous_form" model="ir.ui.view">
+        <field name="name">sante.rendezvous.form</field>
+        <field name="model">sante.rendezvous</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_arrivee" string="Patient arrivé" type="object"
+                            class="oe_highlight"
+                            invisible="heure_arrivee or statut == 'annule'"/>
+                    <button name="action_prise_en_charge" string="Prendre en charge" type="object"
+                            class="oe_highlight"
+                            invisible="not heure_arrivee or heure_prise_charge or statut == 'annule'"/>
+                    <button name="action_confirmer" string="Confirmer" type="object" 
+                            class="oe_highlight"
+                            invisible="statut != 'attente'"/>
+                    <button name="action_annuler" string="Annuler" type="object" 
+                            class="oe_highlight"
+                            invisible="statut == 'annule'"/>
+                    <button name="%(action_report_ticket_rdv)d" string="Imprimer le ticket" type="action"
+                            invisible="statut == 'annule'"/>
+                    <field name="statut" widget="statusbar" options="{'clickable': False}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="patient_id" placeholder="Choisir le patient" required="not nom_patient"
+                                   context="{'default_centre_id': centre_id}"/>
+                            <field name="nom_patient" invisible="patient_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="centre_id"/>
+                        <field name="service_id"/>
+                        <field name="personnel_id" 
+                               options="{'no_create': True, 'no_quick_create': True, 'no_open': True}"
+                               readonly="not centre_id"/>
+                        <field name="date_rdv"/>
+                    </group>
+                    <separator string="Timing"/>
+                    <group>
+                        <field name="heure_arrivee"/>
+                        <field name="heure_prise_charge"/>
+                        <field name="temps_attente" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="event_id" readonly="1" invisible="not event_id"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rendezvous_calendar" model="ir.ui.view">
+        <field name="name">sante.rendezvous.calendar</field>
+        <field name="model">sante.rendezvous</field>
+        <field name="arch" type="xml">
+            <calendar string="Rendez-vous" date_start="date_rdv" color="centre_id" mode="week" quick_create="0">
+                <field name="nom_patient"/>
+                <field name="centre_id" filters="1"/>
+                <field name="service_id"/>
+                <field name="statut"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Recherche et filtres -->
+    <record id="view_rendezvous_search" model="ir.ui.view">
+        <field name="name">sante.rendezvous.search</field>
+        <field name="model">sante.rendezvous</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nom_patient"/>
+                <field name="personnel_id"/>
+                <field name="service_id"/>
+                <filter name="filtre_aujourdhui" string="Aujourd'hui"
+                        domain="[('date_rdv', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')),
+                                 ('date_rdv', '&lt;', datetime.datetime.combine(context_today() + datetime.timedelta(days=1), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <separator/>
+                <filter name="filtre_attente" string="En attente"
+                        domain="[('statut', '=', 'attente')]"/>
+                <separator/>
+                <filter name="filtre_salle" string="En salle d'attente"
+                        domain="[('heure_arrivee', '!=', False), ('heure_prise_charge', '=', False), ('statut', '!=', 'annule')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_rendezvous" model="ir.actions.act_window">
+        <field name="name">Rendez-vous</field>
+        <field name="res_model">sante.rendezvous</field>
+        <field name="view_mode">tree,calendar,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_rendezvous"
+              name="Rendez-vous"
+              parent="menu_sante_root"
+              action="action_rendezvous"
+              sequence="2"/>
+</odoo>

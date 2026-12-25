@@ -1,0 +1,55 @@
+<odoo>
+
+    <!-- Liste du personnel -->
+    <record id="view_personnel_list" model="ir.ui.view">
+        <field name="name">sante.personnel.list</field>
+        <field name="model">sante.personnel</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nom"/>
+                <field name="prenom"/>
+                <field name="fonction"/>
+                <field name="telephone"/>
+                <field name="centre_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Formulaire du personnel -->
+    <record id="view_personnel_form" model="ir.ui.view">
+        <field name="name">sante.personnel.form</field>
+        <field name="model">sante.personnel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nom"/>
+                            <field name="prenom"/>
+                            <field name="fonction"/>
+                        </group>
+                        <group>
+                            <field name="telephone"/>
+                            <field name="centre_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_personnel" model="ir.actions.act_window">
+        <field name="name">Personnel</field>
+        <field name="res_model">sante.personnel</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_personnel"
+              name="Personnel"
+              parent="menu_sante_root"
+              action="action_personnel"
+              sequence="3"/>
+
+</odoo>

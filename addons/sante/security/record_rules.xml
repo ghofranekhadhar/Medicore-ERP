@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Règles d'accès par centre pour Responsable centre -->
+
+    <record id="rule_sante_centre_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - accès à son centre uniquement</field>
+        <field name="model_id" ref="model_sante_centre"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_rendezvous_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - RDV de son centre</field>
+        <field name="model_id" ref="model_sante_rendezvous"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_personnel_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - personnel de son centre</field>
+        <field name="model_id" ref="model_sante_personnel"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <!-- Règles d'accès par centre pour Agent d'accueil -->
+
+    <record id="rule_sante_centre_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - accès à son centre uniquement</field>
+        <field name="model_id" ref="model_sante_centre"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_rendezvous_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - RDV de son centre (sans suppression)</field>
+        <field name="model_id" ref="model_sante_rendezvous"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_personnel_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - personnel de son centre (lecture)</field>
+        <field name="model_id" ref="model_sante_personnel"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <!-- Règles d'accès pour Équipement (Responsable centre) -->
+
+    <record id="rule_sante_equipement_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - équipements de son centre</field>
+        <field name="model_id" ref="model_sante_equipement"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_equipement_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - équipements de son centre (lecture)</field>
+        <field name="model_id" ref="model_sante_equipement"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <!-- Règles d'accès pour Direction (lecture centres seulement) -->
+
+    <record id="rule_sante_centre_direction" model="ir.rule">
+        <field name="name">Direction - lecture centres (aucun RDV ni personnel)</field>
+        <field name="model_id" ref="model_sante_centre"/>
+        <field name="groups" eval="[(4, ref('group_sante_direction'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_sante_disponibilite_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - disponibilités de son centre</field>
+        <field name="model_id" ref="model_sante_disponibilite"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_disponibilite_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - disponibilités de son centre (lecture)</field>
+        <field name="model_id" ref="model_sante_disponibilite"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_patient_responsable_centre" model="ir.rule">
+        <field name="name">Responsable centre - patients de son centre</field>
+        <field name="model_id" ref="model_sante_patient"/>
+        <field name="groups" eval="[(4, ref('group_sante_responsable_centre'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+    <record id="rule_sante_patient_accueil" model="ir.rule">
+        <field name="name">Agent d'accueil - patients de son centre</field>
+        <field name="model_id" ref="model_sante_patient"/>
+        <field name="groups" eval="[(4, ref('group_sante_agent_accueil'))]"/>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">0</field>
+        <field name="domain_force">[('centre_id', '=', user.sante_centre_id.id)]</field>
+    </record>
+
+</odoo>
+

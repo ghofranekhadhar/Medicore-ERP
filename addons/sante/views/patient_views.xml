@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_patient_list" model="ir.ui.view">
+        <field name="name">sante.patient.list</field>
+        <field name="model">sante.patient</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_naissance"/>
+                <field name="telephone"/>
+                <field name="centre_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">sante.patient.form</field>
+        <field name="model">sante.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="centre_id"/>
+                        <field name="date_naissance"/>
+                        <field name="telephone"/>
+                    </group>
+                    <field name="rendezvous_ids" readonly="1">
+                        <tree>
+                            <field name="date_rdv"/>
+                            <field name="service_id"/>
+                            <field name="statut"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">sante.patient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_patient" name="Patients" parent="menu_sante_root"
+              action="action_patient" sequence="2"
+              groups="group_sante_admin,group_sante_responsable_centre,group_sante_agent_accueil"/>
+</odoo>

@@ -1,0 +1,37 @@
+{
+    'name': 'Gestion des centres de santé',
+    'version': '17.0.2.1.0',
+    'category': 'Services',
+    'summary': 'Gestion des centres de santé',
+    'license': 'LGPL-3',
+    'depends': ['base', 'web', 'mail'],
+    'external_dependencies': {'python': ['kafka']},
+    'data': [
+        'data/sante.delegation.csv',
+        'data/sante.service.csv',
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'security/record_rules.xml',
+        'data/ir_cron.xml',
+        'views/centre_views.xml',
+        'views/patient_views.xml',
+        # avant les vues : le formulaire référence l'action du ticket
+        'report/rendezvous_ticket.xml',
+        'views/rendezvous_views.xml',
+        'views/personnel_views.xml',
+        'views/users_views.xml',
+        'views/equipement_views.xml',
+        'views/disponibilite_views.xml',
+        'views/dashboard_views.xml',
+        'views/dashboard_actions.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'sante/static/src/js/sante_dashboard.js',
+            'sante/static/src/xml/sante_dashboard.xml',
+            'sante/static/src/scss/sante_dashboard.scss',
+        ],
+    },
+    'installable': True,
+    'application': True,
+}

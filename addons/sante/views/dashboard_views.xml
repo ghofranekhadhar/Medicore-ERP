@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Dashboard RDV by Centre and Period -->
+        <record id="view_dashboard_rdv_by_centre" model="ir.ui.view">
+            <field name="name">Tableau de bord - RDV par centre</field>
+            <field name="model">sante.rendezvous</field>
+            <field name="arch" type="xml">
+                <pivot string="RDV par centre et statut">
+                    <field name="centre_id" type="row"/>
+                    <field name="date_rdv" type="col" interval="month"/>
+                    <field name="statut" type="col"/>
+                    <field name="id" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Dashboard RDV Graph -->
+        <record id="view_dashboard_rdv_graph" model="ir.ui.view">
+            <field name="name">Tableau de bord - RDV graphique</field>
+            <field name="model">sante.rendezvous</field>
+            <field name="arch" type="xml">
+                <graph string="RDV par centre" type="bar">
+                    <field name="centre_id" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Dashboard Equipment Status -->
+        <record id="view_dashboard_equipement_status" model="ir.ui.view">
+            <field name="name">Tableau de bord - Équipement par statut</field>
+            <field name="model">sante.equipement</field>
+            <field name="arch" type="xml">
+                <graph string="Équipements par statut" type="pie">
+                    <field name="etat" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Dashboard Personnel Occupation -->
+        <record id="view_dashboard_personnel_occupation" model="ir.ui.view">
+            <field name="name">Tableau de bord - Occupation personnel</field>
+            <field name="model">sante.personnel</field>
+            <field name="arch" type="xml">
+                <tree string="Occupation personnel">
+                    <field name="nom"/>
+                    <field name="prenom"/>
+                    <field name="fonction"/>
+                    <field name="centre_id"/>
+                    <field name="taux_occupation" string="Occupation (7 jours)"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Dashboard Action RDV (kept for backward compatibility, not shown in menu) -->
+        <record id="action_dashboard_rdv" model="ir.actions.act_window">
+            <field name="name">Tableau de bord - Rendez-vous</field>
+            <field name="res_model">sante.rendezvous</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="view_id" ref="view_dashboard_rdv_by_centre"/>
+            <field name="context">{'pivot_measures': ['__count__']}</field>
+        </record>
+
+        <!-- Dashboard Action Equipment (kept for backward compatibility, not shown in menu) -->
+        <record id="action_dashboard_equipement" model="ir.actions.act_window">
+            <field name="name">Tableau de bord - Équipements</field>
+            <field name="res_model">sante.equipement</field>
+            <field name="view_mode">graph,tree</field>
+            <field name="view_id" ref="view_dashboard_equipement_status"/>
+        </record>
+
+        <!-- Dashboard Action Personnel (kept for backward compatibility, not shown in menu) -->
+        <record id="action_dashboard_personnel" model="ir.actions.act_window">
+            <field name="name">Tableau de bord - Personnel</field>
+            <field name="res_model">sante.personnel</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_dashboard_personnel_occupation"/>
+        </record>
+    </data>
+</odoo>

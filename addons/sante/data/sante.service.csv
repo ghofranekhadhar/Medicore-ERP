@@ -1,0 +1,6 @@
+id,code,name
+service_medecine_generale,medecine_generale,Médecine générale
+service_pediatrie,pediatrie,Pédiatrie
+service_gynecologie,gynecologie,Gynécologie
+service_urgences,urgences,Urgences
+service_vaccination,vaccination,Vaccination

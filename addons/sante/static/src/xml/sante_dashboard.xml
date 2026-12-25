@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sante.SanteDashboard">
+        <div class="sante-dashboard">
+            <div t-if="state.loading" class="sd-loading">
+                <div class="sd-spinner"/>
+                <p>Chargement du tableau de bord...</p>
+            </div>
+
+            <div t-elif="state.error" class="sd-body">
+                <div class="alert alert-danger">
+                    <strong>Erreur : </strong><t t-esc="state.error"/>
+                </div>
+            </div>
+
+            <t t-else="">
+                <header class="sd-hero">
+                    <div class="sd-wrap">
+                        <div class="sd-hero-top">
+                            <div>
+                                <h1>MediCore</h1>
+                                <p>Pilotage des centres de santé en un coup d'œil</p>
+                            </div>
+                            <div class="sd-filters">
+                                <select aria-label="Période" t-on-change="onPeriodChange">
+                                    <t t-foreach="state.availablePeriods" t-as="p" t-key="p.value">
+                                        <option t-att-value="p.value" t-att-selected="p.value === state.filters.period"><t t-esc="p.label"/></option>
+                                    </t>
+                                </select>
+                                <select t-if="state.userRole !== 'responsable'" aria-label="Centre" t-on-change="onCentreChange">
+                                    <option value="">Tous les centres</option>
+                                    <t t-foreach="state.centres" t-as="centre" t-key="centre.id">
+                                        <option t-att-value="centre.id" t-att-selected="centre.id === state.filters.centre_id"><t t-esc="centre.nom_affiche"/></option>
+                                    </t>
+                                </select>
+                                <span t-else="" class="sd-chip">
+                                    <t t-esc="state.userCentre ? state.centres.find(c =&gt; c.id === state.userCentre)?.nom_affiche : '—'"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="sd-hero-kpis">
+                        <div class="sd-hero-kpi">
+                            <span><i class="fa fa-calendar"/> Rendez-vous</span>
+                            <strong><t t-esc="formatNumber(state.cards.rdv_total)"/></strong>
+                        </div>
+                        <div class="sd-hero-kpi">
+                            <span><i class="fa fa-check-circle"/> Confirmés</span>
+                            <strong><t t-esc="formatNumber(state.cards.rdv_confirmes)"/></strong>
+                        </div>
+                        <div class="sd-hero-kpi">
+                            <span><i class="fa fa-ban"/> Taux d'annulation</span>
+                            <strong><t t-esc="formatPercent(state.cards.taux_annulation)"/></strong>
+                        </div>
+                        <div class="sd-hero-kpi">
+                            <span><i class="fa fa-clock-o"/> Attente moyenne (min)</span>
+                            <strong><t t-esc="formatDecimal(state.cards.temps_attente_moyen)"/></strong>
+                        </div>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="sd-body sd-wrap">
+                    <section class="sd-tiles">
+                        <div class="sd-tile sd-teal">
+                            <span class="sd-tile-icon"><i class="fa fa-hospital-o"/></span>
+                            <strong><t t-esc="formatNumber(state.cards.centres)"/></strong>
+                            <span>Centres</span>
+                        </div>
+                        <div class="sd-tile sd-indigo">
+                            <span class="sd-tile-icon"><i class="fa fa-user-md"/></span>
+                            <strong><t t-esc="formatNumber(state.cards.personnel_total)"/></strong>
+                            <span>Personnel</span>
+                        </div>
+                        <div class="sd-tile sd-rose">
+                            <span class="sd-tile-icon"><i class="fa fa-exclamation-triangle"/></span>
+                            <strong><t t-esc="formatNumber(state.cards.equipements_panne)"/></strong>
+                            <span>En panne</span>
+                        </div>
+                        <div class="sd-tile sd-amber">
+                            <span class="sd-tile-icon"><i class="fa fa-wrench"/></span>
+                            <strong><t t-esc="formatNumber(state.cards.equipements_maintenance)"/></strong>
+                            <span>En maintenance</span>
+                        </div>
+                    </section>
+
+                    <div class="sd-grid">
+                        <section class="sd-card">
+                            <h2>Statut des rendez-vous</h2>
+                            <div class="sd-donut-row">
+                                <div class="sd-donut" t-att-style="donutStyle">
+                                    <div class="sd-donut-hole">
+                                        <strong><t t-esc="confirmationRate"/>%</strong>
+                                        <span>confirmés</span>
+                                    </div>
+                                </div>
+                                <ul class="sd-legend">
+                                    <li t-foreach="statusSplit" t-as="s" t-key="s.key">
+                                        <i t-attf-class="sd-dot sd-dot-{{ s.key }}"/>
+                                        <span><t t-esc="s.label"/></span>
+                                        <strong><t t-esc="s.value"/></strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section t-if="state.userRole !== 'direction'" class="sd-card sd-wide">
+                            <div class="sd-card-head">
+                                <h2>Activité sur 14 jours</h2>
+                                <button type="button" t-on-click="goToRDVView">Analyser →</button>
+                            </div>
+                            <div t-if="state.daily.length" class="sd-chart">
+                                <div t-foreach="state.daily" t-as="d" t-key="d.key" class="sd-col">
+                                    <span class="sd-col-value"><t t-if="d.total" t-esc="d.total"/></span>
+                                    <div class="sd-col-area"><div class="sd-col-bar" t-attf-style="height: {{ d.height }}%"/></div>
+                                    <span class="sd-col-label"><t t-esc="d.label"/></span>
+                                </div>
+                            </div>
+                            <p t-else="" class="sd-empty">Aucun rendez-vous sur cette période.</p>
+                        </section>
+                    </div>
+
+                    <div t-if="state.userRole !== 'direction'" class="sd-grid sd-grid-three">
+                        <section class="sd-card">
+                            <h2>Top centres</h2>
+                            <ol t-if="state.rdvBycentre.length" class="sd-list">
+                                <li t-foreach="state.rdvBycentre.slice(0, 5)" t-as="row" t-key="row.centre_id">
+                                    <span t-attf-class="sd-rank {{ row_index === 0 ? 'sd-first' : '' }}"><t t-esc="row_index + 1"/></span>
+                                    <div class="sd-grow">
+                                        <div class="sd-line"><b><t t-esc="row.centre_name"/></b><b><t t-esc="row.total"/></b></div>
+                                        <div class="sd-track"><div class="sd-fill" t-attf-style="width: {{ barWidth(row.total) }}%"/></div>
+                                    </div>
+                                </li>
+                            </ol>
+                            <p t-else="" class="sd-empty">Aucune donnée.</p>
+                        </section>
+
+                        <section class="sd-card">
+                            <div class="sd-card-head">
+                                <h2>Alertes équipements</h2>
+                                <button type="button" t-on-click="goToEquipmentView">Voir →</button>
+                            </div>
+                            <ul t-if="state.equipmentStatus.length" class="sd-list">
+                                <li t-foreach="state.equipmentStatus" t-as="equip" t-key="equip.id" t-attf-class="sd-alert {{ equip.etat === 'en_panne' ? 'sd-rose' : 'sd-amber' }}">
+                                    <div class="sd-grow">
+                                        <b><t t-esc="equip.name"/></b>
+                                        <small><t t-esc="equip.centre_name"/> · <t t-esc="formatDate(equip.date_changement)"/></small>
+                                    </div>
+                                    <span class="sd-pill"><t t-esc="equip.etat_label"/></span>
+                                </li>
+                            </ul>
+                            <p t-else="" class="sd-empty">Tout fonctionne.</p>
+                        </section>
+
+                        <section class="sd-card">
+                            <div class="sd-card-head">
+                                <h2>Équipe · occupation 7 jours</h2>
+                                <button type="button" t-on-click="goToPersonnelView">Voir →</button>
+                            </div>
+                            <ul t-if="state.personnelOccupation.length" class="sd-list">
+                                <li t-foreach="state.personnelOccupation" t-as="pers" t-key="pers.id">
+                                    <div t-attf-class="sd-ring {{ occupationLevel(pers.taux_occupation) }}" t-attf-style="--value: {{ occupationValue(pers.taux_occupation) || 0 }}">
+                                        <span><t t-esc="initials(pers.full_name)"/></span>
+                                    </div>
+                                    <div class="sd-grow">
+                                        <b><t t-esc="pers.full_name"/></b>
+                                        <small><t t-esc="pers.fonction_label"/> · <t t-esc="pers.centre_name"/></small>
+                                    </div>
+                                    <b><t t-esc="occupationValue(pers.taux_occupation) === null ? '—' : pers.taux_occupation"/></b>
+                                </li>
+                            </ul>
+                            <p t-else="" class="sd-empty">Aucun personnel.</p>
+                        </section>
+                    </div>
+                </main>
+            </t>
+        </div>
+    </t>
+</templates>

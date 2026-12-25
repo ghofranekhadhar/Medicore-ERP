@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Disponibilite List View -->
+        <record id="view_disponibilite_list" model="ir.ui.view">
+            <field name="name">Disponibilité - List</field>
+            <field name="model">sante.disponibilite</field>
+            <field name="arch" type="xml">
+                <tree string="Disponibilités du personnel" editable="bottom">
+                    <field name="personnel_id"/>
+                    <field name="jour_semaine"/>
+                    <field name="heure_debut" widget="float_time"/>
+                    <field name="heure_fin" widget="float_time"/>
+                    <field name="centre_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Disponibilite Form View -->
+        <record id="view_disponibilite_form" model="ir.ui.view">
+            <field name="name">Disponibilité - Form</field>
+            <field name="model">sante.disponibilite</field>
+            <field name="arch" type="xml">
+                <form string="Disponibilité">
+                    <sheet>
+                        <group>
+                            <field name="personnel_id"/>
+                            <field name="centre_id" readonly="1"/>
+                            <field name="jour_semaine"/>
+                            <field name="heure_debut" widget="float_time"/>
+                            <field name="heure_fin" widget="float_time"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Disponibilite Action -->
+        <record id="action_disponibilite" model="ir.actions.act_window">
+            <field name="name">Disponibilités du personnel</field>
+            <field name="res_model">sante.disponibilite</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_disponibilite_list"/>
+        </record>
+
+        <!-- Disponibilite Menu -->
+        <menuitem
+            id="menu_disponibilite"
+            name="Disponibilités du personnel"
+            parent="sante.menu_sante_root"
+            action="action_disponibilite"
+            sequence="45"
+        />
+    </data>
+</odoo>

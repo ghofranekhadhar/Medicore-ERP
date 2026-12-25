@@ -1,0 +1,70 @@
+<odoo>
+    <record id="view_centre_list" model="ir.ui.view">
+        <field name="name">sante.centre.list</field>
+        <field name="model">sante.centre</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nom_affiche"/>
+                <field name="ville"/>
+                <field name="delegation_id"/>
+                <field name="accessflow_delegation_code"/>
+                <field name="accessflow_centre_id"/>
+                <field name="horaires"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_centre_form" model="ir.ui.view">
+        <field name="name">sante.centre.form</field>
+        <field name="model">sante.centre</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="nom"/>
+                        <field name="nom_affiche"/>
+                        <field name="ville"/>
+                        <field name="delegation_id"/>
+                        <field name="accessflow_delegation_code" readonly="1"/>
+                        <field name="accessflow_centre_id"/>
+                        <field name="horaires"/>
+                    </group>
+                    <group>
+                        <field name="adresse"/>
+                        <field name="telephone"/>
+                        <field name="capacite"/>
+                        <field name="latitude"/>
+                        <field name="longitude"/>
+                        <field name="source_position"/>
+                    </group>
+                    <group>
+                        <field name="affluence_en_attente" readonly="1"/>
+                        <field name="affluence_attente_moyenne" readonly="1"/>
+                        <field name="date_derniere_mise_a_jour" readonly="1"/>
+                    </group>
+                    <group>
+                        <span class="o_form_label">Note : Les données d'affluence ne sont pas en temps réel tant que Spark est lancé manuellement.</span>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+        <!-- Action pour ouvrir les centres -->
+    <record id="action_centre" model="ir.actions.act_window">
+        <field name="name">Centres de santé</field>
+        <field name="res_model">sante.centre</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_sante_root"
+              name="Gestion Santé"
+              sequence="10"/>
+
+    <!-- Sous-menu Centres -->
+    <menuitem id="menu_centre"
+              name="Centres"
+              parent="menu_sante_root"
+              action="action_centre"
+              sequence="1"/>
+</odoo>

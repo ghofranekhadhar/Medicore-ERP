@@ -1,0 +1,15 @@
+Projet MediCore - Gestion des centres de santé (module Odoo 17)
+
+addons/sante          Le module (documentation : addons/sante/README.md)
+outils_diagnostic     Scripts de vérification utilisés pendant le développement
+*.py, *.bat (racine)  Sauvegarde, restauration et lancement des tests
+
+Installation
+1. Ajouter le dossier "addons" à addons_path dans odoo.conf.
+2. Installer la bibliothèque Python "kafka" dans le Python d'Odoo.
+3. Redémarrer Odoo, actualiser la liste des applications, puis installer
+   "Gestion des centres de santé".
+
+Les sauvegardes de base de données et les fichiers contenant des mots de passe
+ne sont pas inclus. Certains scripts contiennent des chemins propres au poste
+de développement, à adapter avant de les lancer.
